@@ -64,8 +64,17 @@ h2.sec{margin:22px 0 10px}.pend{border-left:5px solid #ff9500;margin-bottom:14px
 @media(max-width:900px){.dash{grid-template-columns:1fr 1fr}.tile.hero{grid-column:span 2;grid-row:auto}}
 #colours,#import-settings{width:min(420px,calc(100% - 32px));max-height:80vh;border:1px solid var(--line);color:var(--fg)}
 #colours::backdrop,#import-settings::backdrop{background:#0007}
-#colour-inputs{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0}
-#colour-inputs label{display:flex;align-items:center;gap:6px}
+#colours[open]{display:flex;flex-direction:column}
+#colours > :not(#colour-inputs){flex-shrink:0}
+#theme-row{margin:16px 0 0}
+#theme-row label{display:grid;gap:6px;font-weight:600}
+#theme{width:100%;min-height:44px;font:inherit;font-weight:400}
+#theme-status{margin:8px 0 0}
+#colour-inputs{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px 20px;margin:16px 0 12px;min-height:0;overflow:auto}
+#colour-inputs .colour-control{position:relative}
+#colour-inputs label{position:absolute;inset:0;opacity:0;pointer-events:none}
+#colour-inputs button{display:flex;align-items:center;gap:6px;padding:3px 4px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#colour-inputs button::before{content:"";width:28px;height:18px;border:1px solid var(--line);border-radius:3px;background:var(--swatch)}
 #close-colours,#reset-colours,#cancel-import{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;cursor:pointer}
 [data-move-key]{cursor:grab}
 [data-move-key].panel-dragging{cursor:grabbing}
@@ -74,7 +83,7 @@ h2.sec{margin:22px 0 10px}.pend{border-left:5px solid #ff9500;margin-bottom:14px
 #customise-status:empty{display:none}
 </style></head><body>
 <header><h1>Content Cache Metrics Classic</h1><label>Range <select id="range"><option value="1">1h</option><option value="6">6h</option><option value="24" selected>24h</option><option value="168">7d</option><option value="720">30d</option></select></label><label>Granularity <select id="gran"><option value="auto" selected>Auto</option><option value="hour">Hour</option><option value="6h">6 hours</option><option value="day">Day</option></select></label><label>Server <select id="sel"><option value="">All</option></select></label><select id="customise" aria-label="Customise"><option value="" selected disabled hidden>Customise</option><option value="colours">Dashboard colours</option><option value="reset">Reset panel layout</option><option value="export">Export settings…</option><option value="import">Import settings…</option></select><span id="customise-status" class="mut" role="status"></span><span class="mut" id="upd" role="status"></span></header>
-<main><div id="pending"></div><div class="dash" id="dash"></div><div class="panel vol"><div class="hd"><h3>Data volume <small id="volint"></small></h3><div class="legend" id="vollegend"></div></div><canvas id="vol" role="img" aria-label="Data volume by source"></canvas></div><div class="trio" id="trio"></div><h2 class="sec">Servers</h2><div class="grid servers" id="servers"></div><p class="notice">Totals cover the selected range. Traffic charts show bytes per time bucket; requests are counts, not connected clients. Upload status reflects when a CSV was received.</p><h2 class="sec">Detailed charts</h2><div class="grid charts" id="charts"></div><div class="card" id="data"><h2>Data</h2><div class="row"><label>Retention <select id="ret"><option value="90">3 months</option><option value="180">6 months</option><option value="365">12 months</option><option value="0">Forever</option></select></label><a id="exp" href="#" download>Export CSV</a><button id="del" type="button">Delete all data…</button><span class="mut" id="datamsg" role="status"></span></div><p class="mut">Export uses the selected range and server, and can be re-uploaded with <code>?server=ID</code>. Samples older than the retention period are pruned hourly.</p></div></main><dialog class="panel" id="colours" aria-labelledby="colour-title"><h3 id="colour-title">Dashboard colours</h3><p><label>Theme <select id="theme" disabled><option value="">Choose a theme</option></select></label></p><p id="theme-status" class="mut" role="status" hidden></p><div id="colour-inputs"></div><form method="dialog"><button type="button" id="reset-colours">Reset colours</button> <button id="close-colours">Done</button></form></dialog><dialog class="panel" id="import-settings" aria-labelledby="import-title"><h3 id="import-title">Import dashboard settings</h3><p><label for="import-customisation">Choose an exported dashboard settings file</label></p><p><input type="file" id="import-customisation" accept=".json,application/json"></p><form method="dialog"><button id="cancel-import">Cancel</button></form></dialog><div id="tip"></div><script>
+<main><div id="pending"></div><div class="dash" id="dash"></div><div class="panel vol"><div class="hd"><h3>Data volume <small id="volint"></small></h3><div class="legend" id="vollegend"></div></div><canvas id="vol" role="img" aria-label="Data volume by source"></canvas></div><div class="trio" id="trio"></div><h2 class="sec">Servers</h2><div class="grid servers" id="servers"></div><p class="notice">Totals cover the selected range. Traffic charts show bytes per time bucket; requests are counts, not connected clients. Upload status reflects when a CSV was received.</p><h2 class="sec">Detailed charts</h2><div class="grid charts" id="charts"></div><div class="card" id="data"><h2>Data</h2><div class="row"><label>Retention <select id="ret"><option value="90">3 months</option><option value="180">6 months</option><option value="365">12 months</option><option value="0">Forever</option></select></label><a id="exp" href="#" download>Export CSV</a><button id="del" type="button">Delete all data…</button><span class="mut" id="datamsg" role="status"></span></div><p class="mut">Export uses the selected range and server, and can be re-uploaded with <code>?server=ID</code>. Samples older than the retention period are pruned hourly.</p></div></main><dialog class="panel" id="colours" aria-labelledby="colour-title"><h3 id="colour-title">Dashboard colours</h3><p id="theme-row"><label>Theme <select id="theme" disabled><option value="">Choose a theme</option></select></label></p><p id="theme-status" class="mut" role="status" hidden></p><div id="colour-inputs"></div><form method="dialog"><button type="button" id="reset-colours">Reset colours</button> <button id="close-colours" autofocus>Done</button></form></dialog><dialog class="panel" id="import-settings" aria-labelledby="import-title"><h3 id="import-title">Import dashboard settings</h3><p><label for="import-customisation">Choose an exported dashboard settings file</label></p><p><input type="file" id="import-customisation" accept=".json,application/json"></p><form method="dialog"><button id="cancel-import">Cancel</button></form></dialog><div id="tip"></div><script>
 const $=id=>document.getElementById(id);
 const filterStorageKey='ccm-dashboard-filters';
 let preferredServer='';
@@ -129,7 +138,10 @@ function applyColours(){
  for(const [key,,fallback,property,gradientStart] of colourOptions){
   const value=chosenColour(key,'');
   const input=$('colour-'+key);
-  if(input)input.value=value||fallback;
+  if(input){
+   input.value=value||fallback;
+   $('swatch-'+key).style.setProperty('--swatch',input.value);
+  }
   if(!property)continue;
   if(value){
    style.setProperty(property,value);
@@ -337,12 +349,28 @@ async function refresh(){
 }
 $('charts').innerHTML=CHARTS.map((c,i)=>`<div class="card"><h2>${c.t}</h2><canvas id="c${i}" role="img" aria-label="${c.t}"></canvas><div class="legend" id="l${i}"></div></div>`).join('');
 for(const [key,label] of colourOptions){
- const control=document.createElement('label');
+ const control=document.createElement('div');
+ control.className='colour-control';
+ const swatch=document.createElement('button');
+ swatch.type='button';
+ swatch.id='swatch-'+key;
+ swatch.textContent=label;
+ const pickerLabel=document.createElement('label');
  const input=document.createElement('input');
  input.type='color';
  input.id='colour-'+key;
+ input.setAttribute('aria-label',label);
+ input.tabIndex=-1;
+ input.disabled=true;
  input.addEventListener('input',()=>{customColours[key]=input.value;saveColours()});
- control.append(input,label);
+ pickerLabel.htmlFor=input.id;
+ pickerLabel.append(input);
+ swatch.onclick=()=>{
+  input.disabled=false;
+  // Label activation also opens the native picker on iOS versions where input.click() does not.
+  pickerLabel.click();
+ };
+ control.append(swatch,pickerLabel);
  $('colour-inputs').append(control);
 }
 const defaultCharts=Array.from($('charts').children);
@@ -464,7 +492,9 @@ customise.onchange=()=>{
  if(action==='export')exportCustomisation();
  if(action==='import')$('import-settings').showModal();
  if(action==='colours'){
+  for(const input of $('colour-inputs').querySelectorAll('input'))input.disabled=true;
   $('colours').showModal();
+  $('close-colours').focus({preventScroll:true});
   loadThemes();
  }
  if(action==='reset'){
