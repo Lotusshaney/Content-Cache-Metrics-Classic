@@ -1,6 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Content Cache Metrics Classic</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Content Cache Metrics Classic</title><script>
+const appearanceStorageKey='ccm-appearance';
+const systemAppearance=matchMedia('(prefers-color-scheme: dark)');
+let appearance='system';
+try{
+ const saved=localStorage.getItem(appearanceStorageKey);
+ if(saved==='light'||saved==='dark')appearance=saved;
+}catch{}
+function applyAppearance(){
+ document.documentElement.dataset.appearance=appearance==='system'?(systemAppearance.matches?'dark':'light'):appearance;
+}
+applyAppearance();
+</script><style>
 :root{--bg:#f5f6f8;--card:#fff;--fg:#1c1f26;--mut:#6b7280;--line:#e5e7eb;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--fg:#e6e8ec;--mut:#8b93a1;--line:#2a2f3a}}
 *{box-sizing:border-box}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--fg)}
 header{display:flex;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
 h1{font-size:17px;margin:0;flex:1}h2{font-size:13px;margin:0 0 8px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
@@ -27,8 +38,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 
 .charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}.servers{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}header{flex-wrap:wrap}h2{cursor:default}h2::before{content:none}.srv .top b::before{content:none}.srv .top{cursor:default}.notice{padding:12px 0;color:var(--mut)}
 
-:root{--bg:#f2f2f5;--card:#fff;--panel:#fafafc;--c-cache:#0a84ff;--c-other:#8e44ad;--c-net:#30b8e8}
-@media(prefers-color-scheme:dark){:root{--bg:#0d0e12;--card:#1a1c22;--panel:#14161b}}
+:root{color-scheme:light;--bg:#f2f2f5;--card:#fff;--panel:#fafafc;--c-cache:#0a84ff;--c-other:#8e44ad;--c-net:#30b8e8}
+:root[data-appearance="dark"]{color-scheme:dark;--bg:#0d0e12;--card:#1a1c22;--panel:#14161b;--fg:#e6e8ec;--mut:#8b93a1;--line:#2a2f3a}
 body{background:var(--bg)}
 header{border-bottom:0;background:transparent;backdrop-filter:blur(8px)}
 .card{border:0;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -62,8 +73,8 @@ header{border-bottom:0;background:transparent;backdrop-filter:blur(8px)}
 .pill{font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;background:var(--line);color:var(--mut)}.pill.on{background:#d1f5dc;color:#177a35}
 h2.sec{margin:22px 0 10px}.pend{border-left:5px solid #ff9500;margin-bottom:14px}.pend .r{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}.pend .r>div{flex:1;min-width:180px}.pend button{border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:5px 12px;cursor:pointer;font-weight:600}.pend button.ok{background:#0a84ff;border-color:#0a84ff;color:#fff}
 @media(max-width:900px){.dash{grid-template-columns:1fr 1fr}.tile.hero{grid-column:span 2;grid-row:auto}}
-#colours,#import-settings{width:min(420px,calc(100% - 32px));max-height:80vh;border:1px solid var(--line);color:var(--fg)}
-#colours::backdrop,#import-settings::backdrop{background:#0007}
+#colours,#appearance-dialog,#import-settings{width:min(420px,calc(100% - 32px));max-height:80vh;border:1px solid var(--line);color:var(--fg)}
+#colours::backdrop,#appearance-dialog::backdrop,#import-settings::backdrop{background:#0007}
 #colours[open]{display:flex;flex-direction:column}
 #colours > :not(#colour-inputs){flex-shrink:0}
 #theme-row{margin:16px 0 0}
@@ -75,15 +86,21 @@ h2.sec{margin:22px 0 10px}.pend{border-left:5px solid #ff9500;margin-bottom:14px
 #colour-inputs label{position:absolute;inset:0;opacity:0;pointer-events:none}
 #colour-inputs button{display:flex;align-items:center;gap:6px;padding:3px 4px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
 #colour-inputs button::before{content:"";width:28px;height:18px;border:1px solid var(--line);border-radius:3px;background:var(--swatch)}
-#close-colours,#reset-colours,#cancel-import{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;cursor:pointer}
+#close-colours,#reset-colours,#close-appearance,#cancel-import{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;cursor:pointer}
 [data-move-key]{cursor:grab}
 [data-move-key].panel-dragging{cursor:grabbing}
 .panel-dragging{opacity:.55}
 .panel-drop-target{outline:2px dashed var(--c-cache);outline-offset:-2px}
 #customise-status:empty{display:none}
 </style></head><body>
-<header><h1>Content Cache Metrics Classic</h1><label>Range <select id="range"><option value="1">1h</option><option value="6">6h</option><option value="24" selected>24h</option><option value="168">7d</option><option value="720">30d</option></select></label><label>Granularity <select id="gran"><option value="auto" selected>Auto</option><option value="hour">Hour</option><option value="6h">6 hours</option><option value="day">Day</option></select></label><label>Server <select id="sel"><option value="">All</option></select></label><select id="customise" aria-label="Customise"><option value="" selected disabled hidden>Customise</option><option value="colours">Dashboard colours</option><option value="reset">Reset panel layout</option><option value="export">Export settings…</option><option value="import">Import settings…</option></select><span id="customise-status" class="mut" role="status"></span><span class="mut" id="upd" role="status"></span></header>
-<main><div id="pending"></div><div class="dash" id="dash"></div><div class="panel vol"><div class="hd"><h3>Data volume <small id="volint"></small></h3><div class="legend" id="vollegend"></div></div><canvas id="vol" role="img" aria-label="Data volume by source"></canvas></div><div class="trio" id="trio"></div><h2 class="sec">Servers</h2><div class="grid servers" id="servers"></div><p class="notice">Totals cover the selected range. Traffic charts show bytes per time bucket; requests are counts, not connected clients. Upload status reflects when a CSV was received.</p><h2 class="sec">Detailed charts</h2><div class="grid charts" id="charts"></div><div class="card" id="data"><h2>Data</h2><div class="row"><label>Retention <select id="ret"><option value="90">3 months</option><option value="180">6 months</option><option value="365">12 months</option><option value="0">Forever</option></select></label><a id="exp" href="#" download>Export CSV</a><button id="del" type="button">Delete all data…</button><span class="mut" id="datamsg" role="status"></span></div><p class="mut">Export uses the selected range and server, and can be re-uploaded with <code>?server=ID</code>. Samples older than the retention period are pruned hourly.</p></div></main><dialog class="panel" id="colours" aria-labelledby="colour-title"><h3 id="colour-title">Dashboard colours</h3><p id="theme-row"><label>Theme <select id="theme" disabled><option value="">Choose a theme</option></select></label></p><p id="theme-status" class="mut" role="status" hidden></p><div id="colour-inputs"></div><form method="dialog"><button type="button" id="reset-colours">Reset colours</button> <button id="close-colours" autofocus>Done</button></form></dialog><dialog class="panel" id="import-settings" aria-labelledby="import-title"><h3 id="import-title">Import dashboard settings</h3><p><label for="import-customisation">Choose an exported dashboard settings file</label></p><p><input type="file" id="import-customisation" accept=".json,application/json"></p><form method="dialog"><button id="cancel-import">Cancel</button></form></dialog><div id="tip"></div><script>
+<header><h1>Content Cache Metrics Classic</h1><label>Range <select id="range"><option value="1">1h</option><option value="6">6h</option><option value="24" selected>24h</option><option value="168">7d</option><option value="720">30d</option></select></label><label>Granularity <select id="gran"><option value="auto" selected>Auto</option><option value="hour">Hour</option><option value="6h">6 hours</option><option value="day">Day</option></select></label><label>Server <select id="sel"><option value="">All</option></select></label><select id="customise" aria-label="Customise"><option value="" selected disabled hidden>Customise</option><option value="appearance">Appearance</option><option value="colours">Dashboard colours</option><option value="reset">Reset panel layout</option><option value="export">Export settings…</option><option value="import">Import settings…</option></select><span id="customise-status" class="mut" role="status"></span><span class="mut" id="upd" role="status"></span></header>
+<main><div id="pending"></div><div class="dash" id="dash"></div><div class="panel vol"><div class="hd"><h3>Data volume <small id="volint"></small></h3><div class="legend" id="vollegend"></div></div><canvas id="vol" role="img" aria-label="Data volume by source"></canvas></div><div class="trio" id="trio"></div><h2 class="sec">Servers</h2><div class="grid servers" id="servers"></div><p class="notice">Totals cover the selected range. Traffic charts show bytes per time bucket; requests are counts, not connected clients. Upload status reflects when a CSV was received.</p><h2 class="sec">Detailed charts</h2><div class="grid charts" id="charts"></div><div class="card" id="data"><h2>Data</h2><div class="row"><label>Retention <select id="ret"><option value="90">3 months</option><option value="180">6 months</option><option value="365">12 months</option><option value="0">Forever</option></select></label><a id="exp" href="#" download>Export CSV</a><button id="del" type="button">Delete all data…</button><span class="mut" id="datamsg" role="status"></span></div><p class="mut">Export uses the selected range and server, and can be re-uploaded with <code>?server=ID</code>. Samples older than the retention period are pruned hourly.</p></div></main><dialog class="panel" id="appearance-dialog" aria-labelledby="appearance-title">
+<h3 id="appearance-title">Appearance</h3>
+<p><label>Colour scheme <select id="appearance-mode">
+<option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+</select></label></p>
+<form method="dialog"><button id="close-appearance" autofocus>Done</button></form>
+</dialog><dialog class="panel" id="colours" aria-labelledby="colour-title"><h3 id="colour-title">Dashboard colours</h3><p id="theme-row"><label>Theme <select id="theme" disabled><option value="">Choose a theme</option></select></label></p><p id="theme-status" class="mut" role="status" hidden></p><div id="colour-inputs"></div><form method="dialog"><button type="button" id="reset-colours">Reset colours</button> <button id="close-colours" autofocus>Done</button></form></dialog><dialog class="panel" id="import-settings" aria-labelledby="import-title"><h3 id="import-title">Import dashboard settings</h3><p><label for="import-customisation">Choose an exported dashboard settings file</label></p><p><input type="file" id="import-customisation" accept=".json,application/json"></p><form method="dialog"><button id="cancel-import">Cancel</button></form></dialog><div id="tip"></div><script>
 const $=id=>document.getElementById(id);
 const filterStorageKey='ccm-dashboard-filters';
 let preferredServer='';
@@ -375,6 +392,19 @@ for(const [key,label] of colourOptions){
 }
 const defaultCharts=Array.from($('charts').children);
 const customise=$('customise');
+const appearanceMode=$('appearance-mode');
+appearanceMode.value=appearance;
+appearanceMode.onchange=()=>{
+ appearance=appearanceMode.value;
+ try{localStorage.setItem(appearanceStorageKey,appearance)}catch{}
+ applyAppearance();
+ render();
+};
+systemAppearance.addEventListener('change',()=>{
+ if(appearance!=='system')return;
+ applyAppearance();
+ render();
+});
 const settingsFile=$('import-customisation');
 const settingsStatus=$('customise-status');
 function exportCustomisation(){
@@ -490,6 +520,7 @@ customise.onchange=()=>{
  customise.value='';
  settingsStatus.textContent='';
  if(action==='export')exportCustomisation();
+ if(action==='appearance')$('appearance-dialog').showModal();
  if(action==='import')$('import-settings').showModal();
  if(action==='colours'){
   for(const input of $('colour-inputs').querySelectorAll('input'))input.disabled=true;
