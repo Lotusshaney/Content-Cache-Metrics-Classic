@@ -15,7 +15,7 @@ If you have DDM and macOS27 then look at Content Cache Metrics instead.
 | **Traffic breakdowns** | See how much data came from the local cache, other caches, or the internet, and how much went to client devices, child caches, or peer caches. |
 | **Server monitoring** | Monitor multiple Macs from one dashboard. See when each server last uploaded, whether its upload is overdue, and how its metrics compare with other servers. |
 | **Dashboard customisation** | Change tile and chart colours, drag panels to reorder them within their sections, and reset colours and layout independently. |
-| **Settings and themes** | Save preferences in your browser and import or export colours and panel order as JSON. Theme packs include Marvel MCU characters, current and classic F1 liveries, ’80s children’s TV, and ’80s action shows. |
+| **Settings and themes** | Save preferences in your browser and import or export colours and panel order as JSON. Theme packs include One Piece and Marvel MCU characters, current and classic F1 liveries, ’80s children’s TV, and ’80s action shows. |
 | **Data management** | Export metrics as CSV, choose automatic retention of 3, 6, or 12 months or keep data forever, and delete collected data from the dashboard. |
 | **Metrics collection** | Use the supplied macOS script for terminal summaries, CSV exports, or direct uploads. The included LaunchDaemon template supports scheduled hourly uploads. Overlapping uploads update existing samples without double-counting. |
 | **Server enrolment** | Optionally require an enrolment token for uploads and approve or reject new cache servers from the dashboard. |
@@ -157,6 +157,13 @@ Drag a summary tile, traffic panel, server card or detailed chart anywhere on it
 Colours and panel order are saved in the current browser. Use the JSON settings file to transfer them to another browser. To download collected metrics, use **Export CSV** in the **Data** panel.
 
 #### Add themes to the dropdown
+
+The [One Piece pack](Theme%20Packs/one-piece-dashboard-themes) includes 20 palettes split between **Straw Hat Pirates** and **Beyond the Crew**, including Gear 5. To install it from the repository root, run
+
+```sh
+mkdir -p themes
+cp -R "Theme Packs/one-piece-dashboard-themes" "themes/"
+```
 
 The [Marvel MCU pack](Theme%20Packs/marvel-mcu-dashboard-themes) includes 206 character palettes. **Avengers Doomsday** groups 27 characters from the initial cast announcement, including Doctor Doom. Other folders cover teams and storylines across Marvel films, television and animation.
 

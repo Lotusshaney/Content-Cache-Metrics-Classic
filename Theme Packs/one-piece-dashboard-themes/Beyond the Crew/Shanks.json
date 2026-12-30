@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "colours": {
+    "cache": "#B92B40",
+    "other": "#E7B66B",
+    "net": "#293149",
+    "source-cache": "#B92B40",
+    "source-origin": "#293149",
+    "source-parent": "#F9EDD6",
+    "source-peer": "#E7B66B",
+    "hero": "#641723",
+    "activity": "#7D623A",
+    "performance": "#161A27",
+    "server-0": "#B92B40",
+    "server-1": "#E7B66B",
+    "server-2": "#293149",
+    "server-3": "#F9EDD6",
+    "server-4": "#75262C",
+    "server-5": "#731B28"
+  },
+  "panelOrder": {}
+}
