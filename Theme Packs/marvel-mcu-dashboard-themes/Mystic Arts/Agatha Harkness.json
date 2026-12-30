@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "colours": {
+    "cache": "#9944EE",
+    "other": "#6655AA",
+    "net": "#CCCCDD",
+    "source-cache": "#9944EE",
+    "source-origin": "#CCCCDD",
+    "source-parent": "#44BB99",
+    "source-peer": "#6655AA",
+    "hero": "#492172",
+    "activity": "#312952",
+    "performance": "#62626A",
+    "server-0": "#9944EE",
+    "server-1": "#6655AA",
+    "server-2": "#CCCCDD",
+    "server-3": "#44BB99",
+    "server-4": "#682EA2",
+    "server-5": "#453A74"
+  },
+  "panelOrder": {}
+}
